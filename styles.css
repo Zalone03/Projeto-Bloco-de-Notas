@@ -1,0 +1,251 @@
+.padrao {
+    display: block;
+    color: #374151;
+    margin-top: 2px;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.adicionar {
+    background-color: #fff;
+    width: 20%;
+    padding: 24px;
+
+    border: solid #374151 2px;
+    border-radius: 25px;
+    box-shadow: 0 25px 50px -12px #00000040;
+}
+
+.notas {
+    background-color: #fff;
+    width: 80%;
+    padding: 24px;
+
+    border: solid #374151 2px;
+    border-radius: 25px;
+    box-shadow: 0 25px 50px -12px #00000040;
+}
+
+.card-notas {
+    display: flex;
+    width: 100%;
+
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.postit {
+    width: 240px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.campo {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 8px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    resize: none;
+}
+
+.campo:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #374151;
+}
+
+.color {
+    width: 100%;
+    height: 40px;
+    padding: 4px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.fonte {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    background-color: #ffffff;
+}
+
+.fonte:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #60a5fa;
+}
+
+.azul {
+    background-color: #3b82f6;
+}
+
+.azul:hover {
+    background-color: #2563eb;
+}
+
+.botoes {
+    margin-top: 10px;
+    gap: 5px;
+    display: flex;
+}
+
+.importar {
+    width: 100%;
+    padding: 8px;
+
+    background-color: #e29416;
+    color: #ffffff;
+
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.importar:hover {
+    background-color: #c58114;
+}
+
+.nota-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.nota-titulo {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 28px;
+    color: #1f2937;
+}
+
+.nota-conteudo {
+    color: #374151;
+    white-space: pre-wrap;
+}
+
+.nota-data {
+    color: #4b5563;
+}
+
+.nota-acoes {
+    display: flex;
+    gap: 8px;
+    margin-left: 8px;
+}
+
+.btn-editar {
+    width: auto;
+    padding: 0px;
+    background-color: transparent;
+    color: #2563eb;
+}
+
+.btn-editar:hover {
+    color: #1e40af;
+}
+
+.btn-excluir {
+    width: auto;
+    padding: 0px;
+    background-color: transparent;
+    color: #dc2626;
+}
+
+.btn-excluir:hover {
+    color: #991b1b;
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0px;
+    margin: 0px;
+}
+
+body {
+    padding: 20px;
+
+    width: 100vw;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 20px;
+
+    background-color: #f0f8ff;
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+
+    font-size: 20px;
+    line-height: 25px;
+    font-weight: 700;
+    color: #374151;
+}
+
+button {
+    width: 100%;
+    padding: 8px;
+
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+
+    cursor: pointer;
+}
+
+/* FONTES */
+.font-caveat {
+    font-family: "Caveat", cursive;
+}
+
+.font-indie {
+    font-family: "Indie Flower", cursive;
+}
+
+.font-shadows {
+    font-family: "Shadows Into Light", cursive;
+}
+
+.font-patrick {
+    font-family: "Patrick Hand", cursive;
+}
+
+.font-gloria {
+    font-family: "Gloria Hallelujah", cursive;
+}
+
+.font-kalam {
+    font-family: "Kalam", cursive;
+}
+
+.font-architects {
+    font-family: "Architects Daughter", cursive;
+}
+
+.font-dancing {
+    font-family: "Dancing Script", cursive;
+}
+
+.font-pacifico {
+    font-family: "Pacifico", cursive;
+}
+
+.font-marker {
+    font-family: "Permanent Marker", cursive;
+}
+
+.font-covered {
+    font-family: "Covered By Your Grace", cursive;
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S'cat Notes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@400;700&family=Covered+By+Your+Grace&family=Dancing+Script:wght@400;700&family=Gloria+Hallelujah&family=Indie+Flower&family=Kalam:wght@400;700&family=Pacifico&family=Patrick+Hand&family=Permanent+Marker&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="adicionar">
+        <h2>Adicionar Anotação</h2>
+
+        <input class="campo" id="titulo" type="text" placeholder="Título">
+        <textarea class="campo" id="conteudo" rows="5" placeholder="Digite sua Anotação..."></textarea>
+        <input class="campo" id="data" type="date">
+
+        <label class="padrao" for="cor">Cor do Post-It</label>
+        <input class="color" id="cor" type="color" value="#fff59d">
+
+        <label class="padrao" for="fonte">Fonte do Texto</label>
+        <select class="fonte" id="fonte">
+            <option value="font-caveat">Caveat</option>
+            <option value="font-indie">Indie Flower</option>
+            <option value="font-shadows">Shadows Into Light</option>
+            <option value="font-patrick">Patrick Hand</option>
+            <option value="font-gloria">Gloria Hallelujah</option>
+            <option value="font-kalam">Kalam</option>
+            <option value="font-architects">Architects Daughter</option>
+            <option value="font-dancing">Dancing Script</option>
+            <option value="font-pacifico">Pacifico</option>
+            <option value="font-marker">Permanent Marker</option>
+            <option value="font-covered">Covered By Your Grace</option>
+        </select>
+
+        <button class="azul" onclick="adicionarNota()">Salvar</button>
+
+        <div class="botoes">
+            <input id="importarArquivo" type="file" accept=".json" onchange="importarNotas(event)" style="display: none;">
+            <label class="importar" for="importarArquivo">Importar</label>
+            <button class="azul" onclick="exportarNota()">Exportar</button>
+        </div>
+    </div>
+
+    <div class="notas">
+        <h2>Minhas Anotações</h2>
+        <div class="card-notas" id="listaNotas"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
