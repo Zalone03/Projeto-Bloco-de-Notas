@@ -1,0 +1,175 @@
+.nota {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+
+    min-width: 240px;
+    min-height: 210px;
+    padding: 12px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 2px;
+    box-shadow: 2px 4px 8px #00000040;
+
+    transform: rotate(var(--rotacao));
+    transition: transform 0.2s ease-in-out;
+}
+
+.nota:hover {
+    transform: scale(1.05) rotate(0deg);
+    z-index: 10;
+}
+
+.nota-ampliada {
+    min-width: min(400px, 90vw);
+    min-height: 350px;
+    margin: auto;
+    padding: 32px;
+
+    border: none;
+    border-radius: 2px;
+    outline: none;
+    box-shadow: 4px 8px 24px #00000066;
+
+    cursor: pointer;
+}
+
+.nota-ampliada[open] {
+    display: flex;
+    
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+
+}
+
+.nota-ampliada::backdrop {
+    background-color: #00000066;
+}
+
+.nota-ampliada .nota-titulo {
+    margin-bottom: 16px;
+
+    font-size: 48px;
+    line-height: 52px;
+}
+
+.nota-ampliada .nota-conteudo {
+    font-size: 36px;
+}
+
+.nota-ampliada .nota-data {
+    font-size: 18px;
+}
+
+.nota-ampliada .nota-botoes {
+    gap: 16px;
+}
+
+.nota-ampliada .nota-editar,
+.nota-ampliada .nota-excluir {
+    font-size: 28px;
+}
+
+.nota-texto {
+    flex: 1;
+    align-self: stretch;
+
+    cursor: pointer;
+}
+
+.nota-titulo {
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 28px;
+    color: #1f2937;
+}
+
+.nota-conteudo {
+    font-size: 24px;
+    color: #374151;
+    white-space: pre-wrap;
+}
+
+.nota-data {
+    color: #4b5563;
+}
+
+.nota-botoes {
+    display: flex;
+    gap: 8px;
+}
+
+.nota-editar,
+.nota-excluir {
+    border: none;
+    outline: none;
+    background-color: transparent;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+.nota-editar {
+    color: #2563eb;
+}
+
+.nota-editar:hover {
+    color: #1e40af;
+}
+
+.nota-excluir {
+    color: #dc2626;
+}
+
+.nota-excluir:hover {
+    color: #991b1b;
+}
+
+
+
+.font-caveat {
+    font-family: "Caveat", cursive;
+}
+
+.font-indie {
+    font-family: "Indie Flower", cursive;
+}
+
+.font-shadows {
+    font-family: "Shadows Into Light", cursive;
+}
+
+.font-patrick {
+    font-family: "Patrick Hand", cursive;
+}
+
+.font-gloria {
+    font-family: "Gloria Hallelujah", cursive;
+}
+
+.font-kalam {
+    font-family: "Kalam", cursive;
+}
+
+.font-architects {
+    font-family: "Architects Daughter", cursive;
+}
+
+.font-dancing {
+    font-family: "Dancing Script", cursive;
+}
+
+.font-pacifico {
+    font-family: "Pacifico", cursive;
+}
+
+.font-marker {
+    font-family: "Permanent Marker", cursive;
+}
+
+.font-covered {
+    font-family: "Covered By Your Grace", cursive;
+}

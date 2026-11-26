@@ -1,270 +1,136 @@
-# 📝 S'cat Notes
+# S'cat Notes
 
-Bloco de notas no estilo **post-it**, feito com HTML, CSS e JavaScript puros. O usuário preenche um formulário com título, conteúdo, data, cor e fonte, e a anotação vira um post-it na tela. As notas ficam salvas no navegador com `localStorage`.
+Meu bloco de notas em formato de post-it, feito com HTML, CSS e JavaScript puro. As notas ficam guardadas no navegador (localStorage), então dá pra fechar a página e voltar que elas continuam lá.
 
----
+## O que o exercício pedia
 
-## 🎯 Objetivo
+> Crie uma aplicação de bloco de notas que possibilite ao usuário cadastrar, listar, editar e excluir notas textuais. Sua aplicação deve ser desenvolvida em JavaScript e utilizar o local Storage para armazenamento (persistência) dos dados. As notas devem ser salvas em formato Json e mantidas em uma lista de objetos do tipo Nota.
+>
+> - Ao abrir a aplicação deve listar as notas do usuário, quando o usuário clicar sobre uma nota deve abrir a nota referente ao click.
+> - Deve haver possibilidade de criação, edição ou exclusão de notas.
+> - Para excluir uma nota deve-se solicitar confirmação antes da exclusão.
 
-Criar uma aplicação de bloco de notas em **JavaScript** que permita **cadastrar, listar, editar e excluir** notas de texto. Os dados são guardados no **`localStorage`** em formato **JSON**, como uma lista de objetos do tipo `Nota`.
+## Como rodar
 
-### Requisitos funcionais
+Não tem nada pra instalar. É só abrir o `index.html` no navegador. Eu usei a extensão Live Server do VS Code, que recarrega a página sozinha toda vez que salvo um arquivo.
 
-| # | Requisito | Status |
-|---|---|---|
-| RF01 | Ao abrir a aplicação, listar as notas do usuário | ✅ Feito |
-| RF02 | Ao clicar numa nota, abrir a nota clicada | ⏳ Pendente |
-| RF03 | Criar notas | ✅ Feito |
-| RF04 | Editar notas | 🔨 Em andamento (botão criado) |
-| RF05 | Excluir notas, **pedindo confirmação** antes | 🔨 Em andamento (botão criado) |
-
-### Requisitos técnicos
-
-- Desenvolvida em **JavaScript**. ✅
-- Persistência com **`localStorage`**. ✅
-- Notas salvas em formato **JSON**. ✅
-- Notas mantidas numa **lista de objetos do tipo `Nota`**. 🔨 *(hoje são objetos simples; falta criar a classe `Nota`)*
-
-### Funcionalidades extras
-
-- 🎨 Escolha da **cor** do post-it.
-- 🔤 Escolha da **fonte** do texto, entre 11 fontes manuscritas.
-- 📤 **Exportar** as notas para um arquivo `.json`. *(em andamento)*
-- 📥 **Importar** notas de um arquivo `.json`. *(em andamento)*
+Precisa de internet por causa das fontes (Google Fonts) e dos ícones (Font Awesome).
 
 ---
 
-## 📂 Estrutura do projeto
+## Diário do projeto
 
-```
-Projeto Bloco de Notas/
-├── index.html   # Estrutura da página (formulário + lista de notas)
-├── styles.css   # Estilos da página, dos post-its e das fontes
-├── script.js    # Lógica: criar, listar e salvar as notas
-└── README.md    # Documentação do projeto
-```
+### 25/11 — a base
+
+Comecei seguindo um tutorial no YouTube de bloco de notas estilo post-it, pra ter uma base. Montei um card com o formulário: título, texto da anotação, data e uma cor pro post-it. A cor padrão ficou um amarelo clarinho (`#fff59d`), que é a cara de post-it.
+
+No CSS fiz o card branco com borda escura arredondada e uma sombra grande embaixo, pra parecer que está flutuando. Nos campos tirei o contorno azul padrão do navegador e coloquei um anel escuro no foco, combinando com a borda do card.
+
+### 25/11 — fontes
+
+Queria que a nota parecesse escrita à mão, então fui no Google Fonts e escolhi 11 fontes manuscritas (Caveat, Indie Flower, Kalam, Pacifico...). Coloquei um `<select>` no formulário pra pessoa escolher a fonte da nota.
+
+A ideia que usei: cada fonte virou uma classe no CSS (`.font-caveat`, `.font-kalam`...), e o `value` de cada opção do select é o nome dessa classe. Aí quando a nota é desenhada é só colocar a classe nela.
+
+### 25/11 — começando o JavaScript
+
+Fiz a parte de salvar e listar:
+
+- `lerNotas()` pega o que está no localStorage e transforma de JSON pra lista
+- `adicionarNota()` pegava os campos, colocava na lista e salvava de volta com `JSON.stringify`
+- `carregarNotas()` limpava a área e criava um post-it pra cada nota
+
+Pra colocar os botões de editar e excluir em cada post-it pedi pro Gemini me indicar uns ícones, e ele sugeriu o Font Awesome (`fa-edit` e `fa-trash`).
+
+Também coloquei um botão de **Exportar** (baixa um `notas.json` com todas as notas) e um de **Importar** (lê esse arquivo de volta). Não era pedido, mas achei útil pra não perder as notas. O botão de importar na verdade é um `<label>` ligado a um `<input type="file">` escondido, porque o input de arquivo padrão é muito feio.
+
+Pra dar um charme, cada post-it ganha uma rotação aleatória entre -3° e 3°, como se tivesse sido colado na mão. Quando passa o mouse ele endireita e cresce um pouquinho.
+
+### 26/11 — mudando o layout
+
+Até aqui a tela era dividida: o formulário ocupando 20% na esquerda e as notas 80% na direita. Não estava gostando, o formulário ficava ocupando espaço o tempo todo.
+
+Mudei pra deixar só o painel com as notas na tela e o formulário aparecer num card por cima quando precisa. Usei o `<dialog>` do HTML, que já vem com tudo: `showModal()` abre e escurece o fundo, `close()` fecha e o Esc fecha sozinho.
+
+Aproveitei e usei o **mesmo** card pra adicionar e editar. Criei uma variável `notaEditando`:
+
+- se é `null`, estou criando uma nota nova → `push` na lista
+- se é um número, estou editando a nota daquela posição → substituo ela na lista
+
+Isso também resolveu um problema que eu tinha: antes, o botão de editar jogava a nota no formulário e já **apagava** ela. Se eu desistisse de editar, a nota sumia. Agora ela só muda quando clico em Salvar.
+
+### 26/11 — organizando o código
+
+O código estava ficando bagunçado, então parei pra organizar. Usei IA pra me ajudar a revisar e reorganizar essa parte.
+
+- Separei o CSS em dois arquivos: `styles.css` (página, botões, painel e card) e `notas.css` (post-its e fontes).
+- Padronizei os nomes das classes pelo pedaço da tela: tudo que é do painel começa com `painel-`, do card com `modal-`, do post-it com `nota-` e dos botões com `botao-`. Assim fica fácil achar as coisas.
+- As fontes continuaram `font-...` porque esse nome fica salvo dentro de cada nota. Se eu mudasse, as notas antigas perderiam a fonte.
+- Criei a `class Nota`, porque o exercício pede "lista de objetos do tipo Nota". Toda nota salva agora é um `new Nota(...)`.
+- Coloquei a confirmação antes de excluir com `confirm()`, que abre aquele alerta do navegador com OK e Cancelar.
+
+### 26/11 — tamanho dos post-its
+
+Os post-its estavam todos esticando até a altura do maior da linha, e eu queria que cada um tivesse o seu tamanho, tipo Pinterest.
+
+Primeiro tentei com colunas no CSS (`columns`). O encaixe ficou perfeito, sem buraco nenhum, mas as colunas têm largura fixa. Uma palavra muito comprida tinha que ser quebrada no meio, cortada ou ficar com reticências, e eu não queria nenhuma dessas opções. Testei as três e desisti.
+
+Voltei pro flex com `flex-wrap`, mas com `align-items: flex-start`. É essa linha que faz cada post-it ficar com a altura dele em vez de esticar. Agora a nota cresce na largura e na altura até caber tudo. Fica um espacinho embaixo das notas menores, mas prefiro isso do que cortar o texto.
+
+### 26/11 — abrir a nota
+
+O exercício pede que, ao clicar numa nota, ela abra. No começo clicar abria direto a edição, mas achei melhor separar ver de editar.
+
+Agora clicar no texto da nota abre ela **grande no meio da tela**, com a mesma cor e fonte, e o fundo escurecido. É outro `<dialog>`, que eu preencho pelo JavaScript na hora. Clicar em qualquer lugar ou apertar Esc fecha.
+
+Depois coloquei o editar e o excluir também do lado da nota ampliada, pra não ter que fechar pra fazer alguma coisa. Pra não repetir o HTML separei em duas funções, `textoNota()` e `botoesNota()`, que servem tanto pro post-it pequeno quanto pro grande.
+
+Cheguei a colocar uma animação de "pipocar" quando os cards abriam, mas tirei.
 
 ---
 
-## 🚀 Como executar
+## Como ficou cada requisito
 
-Não precisa instalar nada. Escolha uma das opções:
+- **Listar ao abrir:** a última linha do `script.js` chama `mostrarNotas()`, que lê o localStorage e desenha os post-its.
+- **Clicar e abrir a nota:** clique no texto → `ampliarNota(index)`.
+- **Criar:** botão **+ Nova** → `abrirModal()` → **Salvar** → `salvarNota()`.
+- **Editar:** ✏️ → `abrirModal(index)` → **Salvar** → `salvarNota()`.
+- **Excluir com confirmação:** 🗑️ → `excluirNota(index)`, que pergunta "Deseja excluir esta nota?" antes de apagar.
+- **localStorage em JSON:** tudo fica na chave `notas`, salvo com `JSON.stringify` e lido com `JSON.parse`.
+- **Lista de objetos Nota:** `class Nota` com título, conteúdo, data, cor e fonte.
 
-- Abra o `index.html` direto no navegador; **ou**
-- No VS Code, use a extensão **Live Server** (botão *Go Live*) — a página abre em `http://127.0.0.1:5500/index.html` e recarrega sozinha a cada alteração salva.
+Uma nota salva fica assim:
 
-> ⚠️ É preciso estar conectado à internet para carregar as fontes (Google Fonts) e os ícones (Font Awesome).
-
----
-
-## 🧱 Estrutura do HTML (`index.html`)
-
-A página é dividida em dois cards lado a lado.
-
-### 1. `div.adicionar` — formulário (20% da largura)
-
-| Elemento | `id` | Tipo | Função |
-|---|---|---|---|
-| `<input>` | `titulo` | `text` | Título da nota |
-| `<textarea>` | `conteudo` | — | Texto da nota (5 linhas) |
-| `<input>` | `data` | `date` | Data da nota |
-| `<input>` | `cor` | `color` | Cor do post-it (padrão `#fff59d`, amarelo clássico) |
-| `<select>` | `fonte` | — | Fonte do texto do post-it |
-| `<button>` | — | — | **Salvar** → chama `adicionarNota()` |
-| `<input>` | `importarArquivo` | `file` (`.json`) | Escondido; aberto pelo label **Importar** → chama `importarNotas(event)` |
-| `<button>` | — | — | **Exportar** → chama `exportarNota()` |
-
-Cada `<label>` usa o atributo `for` apontando para o `id` do campo. Assim, clicar no rótulo seleciona o campo.
-
-> 💡 O botão **Importar** é um `<label>` ligado ao `<input type="file">` escondido (`display: none`). Clicar no label abre a janela de escolher arquivo, sem mostrar o input padrão do navegador, que é feio e difícil de estilizar.
-
-### 2. `div.notas` — lista de notas (80% da largura)
-
-- `<h2>` "Minhas Anotações"
-- `div#listaNotas` (classe `.card-notas`): container vazio que o JavaScript preenche com os post-its.
-
-O `script.js` é carregado no final do `<body>`, então quando ele roda todos os elementos da página já existem.
-
----
-
-## ⚙️ Lógica (`script.js`)
-
-### Modelo da nota
-
-Cada nota é um objeto com este formato:
-
-```js
+```json
 {
-    titulo:   "Comprar pão",
-    conteudo: "Passar na padaria às 18h",
-    data:     "2026-11-25",      // formato do <input type="date">
-    cor:      "#fff59d",         // cor de fundo do post-it
-    fonte:    "font-caveat"      // classe CSS da fonte
+    "titulo": "Comprar pão",
+    "conteudo": "Passar na padaria às 18h",
+    "data": "2026-11-26",
+    "cor": "#fff59d",
+    "fonte": "font-caveat"
 }
 ```
 
-Todas as notas ficam num array salvo no `localStorage` com a chave **`"notas"`**, convertido para texto com `JSON.stringify`.
-
-### Funções
-
-| Função | O que faz |
-|---|---|
-| `$(id)` | Atalho para `document.getElementById(id)`. |
-| `lerNotas()` | Lê a chave `"notas"` do `localStorage` e converte de JSON para array. Se ainda não houver nada salvo, devolve `[]`. |
-| `carregarNotas()` | Limpa a `#listaNotas` e cria um post-it (`div.postit`) para cada nota, com a cor, a fonte, uma rotação aleatória e os botões de editar e excluir. Roda assim que a página abre **(RF01)**. |
-| `adicionarNota()` | Pega os valores do formulário, exige título, conteúdo e data (senão mostra um `alert`), adiciona a nota ao array, salva no `localStorage`, limpa o formulário e redesenha a lista **(RF03)**. |
-| `editarNota(index)` | *A implementar* — chamada pelo botão ✏️ **(RF04)**. |
-| `excluirNota(index)` | *A implementar* — chamada pelo botão 🗑️, deve pedir confirmação **(RF05)**. |
-| `importarNotas(event)` | *A implementar* — lê o `.json` escolhido e carrega as notas. |
-| `exportarNota()` | *A implementar* — baixa as notas como arquivo `.json`. |
-
-### Fluxo de salvar uma nota
+## Arquivos
 
 ```
-[Salvar] → adicionarNota()
-              ├─ valida os campos
-              ├─ lerNotas()            ← localStorage → array
-              ├─ notas.push(novaNota)
-              ├─ localStorage.setItem  ← array → JSON
-              ├─ limpa o formulário
-              └─ carregarNotas()       ← redesenha os post-its
+index.html   painel de notas, card de adicionar/editar e nota ampliada
+styles.css   base da página, botões, painel e card
+notas.css    post-its, nota ampliada e as fontes
+script.js    toda a lógica
 ```
 
-### Detalhes
+O `script.js` está nesta ordem: constantes → `class Nota` → ler/salvar no localStorage → desenhar as notas → nota ampliada → card de adicionar/editar → salvar/excluir → importar/exportar.
 
-- **Desestruturação + `map`:** `adicionarNota()` lê os 5 campos numa linha só, passando a lista de ids por `.map((id) => $(id).value)`.
-- **Rotação aleatória:** cada post-it recebe a variável CSS `--rotacao` com um ângulo entre `-3deg` e `3deg`, para parecerem colados à mão. *(Falta usar essa variável no CSS, por exemplo `transform: rotate(var(--rotacao))`.)*
-- **Valores padrão:** notas sem cor ou fonte salvas usam `#fff59d` e `font-caveat`.
-- **Índice da nota:** os botões de editar e excluir recebem a posição da nota no array (`index`) para saber qual nota alterar.
+## O que ainda quero melhorar
 
----
+- Mostrar a data no formato brasileiro (hoje aparece `2026-11-26`).
+- Se alguém digitar uma tag HTML na nota, tipo `<b>oi</b>`, ela é interpretada em vez de aparecer como texto, porque uso `innerHTML`.
+- Testar direito no celular.
 
-## 🎨 Estilos (`styles.css`)
+## Usei
 
-### Base
-- **Reset global** (`*`): zera margens e paddings e usa `box-sizing: border-box`.
-- **`body`**: flexbox com os dois cards lado a lado (`gap: 20px`), fundo `#f0f8ff` (*AliceBlue*).
-- **`h2`**: `20px`, negrito, cinza-chumbo.
-- **`button`**: largura total, sem borda, cantos de `8px`, texto branco e cursor de mãozinha.
-
-### Cards — `.adicionar` e `.notas`
-- Fundo branco, `24px` de padding, borda de `2px` com cantos de `25px` e sombra grande e suave.
-- `.adicionar` ocupa **20%** da largura e `.notas` ocupa **80%**.
-
-### Formulário
-| Classe | Uso |
-|---|---|
-| `.campo` | Inputs e textarea. Borda cinza-clara, `resize: none`, anel escuro no foco. |
-| `.padrao` | Labels em bloco, seminegrito. |
-| `.color` | Seletor de cor com `40px` de altura e cursor de mãozinha. |
-| `.fonte` | `<select>` de fontes, com anel azul no foco. |
-| `.azul` | Botões azuis (Salvar, Exportar), mais escuros no hover. |
-| `.importar` | Label laranja que funciona como botão de Importar. |
-| `.botoes` | Linha com Importar e Exportar lado a lado. |
-
-### Post-its
-| Classe | Uso |
-|---|---|
-| `.card-notas` | Container flex com `flex-wrap`: os post-its quebram linha sozinhos. |
-| `.postit` | Cada nota: `240px` de largura, cantos de `8px`. A cor de fundo vem do JS. |
-| `.nota-topo` | Texto à esquerda e botões à direita. |
-| `.nota-titulo` / `.nota-conteudo` / `.nota-data` | Título (`18px`, negrito), conteúdo (`pre-wrap` mantém as quebras de linha) e data. |
-| `.nota-acoes` | Agrupa os botões de ícone. |
-| `.btn-editar` | Ícone azul, sem fundo. |
-| `.btn-excluir` | Ícone vermelho, sem fundo. |
-
-### 🎨 Paleta de cores
-
-| Cor | Hex | Uso |
-|---|---|---|
-| ![#374151](https://placehold.co/15x15/374151/374151.png) Cinza-chumbo | `#374151` | Textos, bordas dos cards, anel de foco |
-| ![#d1d5db](https://placehold.co/15x15/d1d5db/d1d5db.png) Cinza-claro | `#d1d5db` | Bordas dos campos |
-| ![#f0f8ff](https://placehold.co/15x15/f0f8ff/f0f8ff.png) AliceBlue | `#f0f8ff` | Fundo da página |
-| ![#fff59d](https://placehold.co/15x15/fff59d/fff59d.png) Amarelo post-it | `#fff59d` | Cor padrão do post-it |
-| ![#3b82f6](https://placehold.co/15x15/3b82f6/3b82f6.png) Azul | `#3b82f6` | Botões Salvar e Exportar |
-| ![#e29416](https://placehold.co/15x15/e29416/e29416.png) Laranja | `#e29416` | Botão Importar |
-| ![#2563eb](https://placehold.co/15x15/2563eb/2563eb.png) Azul-escuro | `#2563eb` | Ícone de editar, hover dos botões azuis |
-| ![#dc2626](https://placehold.co/15x15/dc2626/dc2626.png) Vermelho | `#dc2626` | Ícone de excluir |
-
----
-
-## 🔤 Fontes
-
-Todas as fontes vêm do **[Google Fonts](https://fonts.google.com/)**. São fontes manuscritas, para o post-it parecer escrito à mão. O usuário escolhe uma no seletor **"Fonte do Texto"**.
-
-| Fonte | Classe CSS |
-|---|---|
-| [Caveat](https://fonts.google.com/specimen/Caveat) *(padrão)* | `.font-caveat` |
-| [Indie Flower](https://fonts.google.com/specimen/Indie+Flower) | `.font-indie` |
-| [Shadows Into Light](https://fonts.google.com/specimen/Shadows+Into+Light) | `.font-shadows` |
-| [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) | `.font-patrick` |
-| [Gloria Hallelujah](https://fonts.google.com/specimen/Gloria+Hallelujah) | `.font-gloria` |
-| [Kalam](https://fonts.google.com/specimen/Kalam) | `.font-kalam` |
-| [Architects Daughter](https://fonts.google.com/specimen/Architects+Daughter) | `.font-architects` |
-| [Dancing Script](https://fonts.google.com/specimen/Dancing+Script) | `.font-dancing` |
-| [Pacifico](https://fonts.google.com/specimen/Pacifico) | `.font-pacifico` |
-| [Permanent Marker](https://fonts.google.com/specimen/Permanent+Marker) | `.font-marker` |
-| [Covered By Your Grace](https://fonts.google.com/specimen/Covered+By+Your+Grace) | `.font-covered` |
-
-### Como funciona
-
-1. **Carregamento:** um único `<link>` no `<head>` traz as 11 fontes juntas, repetindo `family=` na URL para cada uma. O `display=swap` mostra o texto com uma fonte do sistema enquanto a fonte do Google ainda carrega.
-2. **Uma classe por fonte:** cada fonte tem uma classe no CSS, por exemplo `.font-caveat { font-family: "Caveat", cursive; }`. O `cursive` é a fonte reserva caso a do Google não carregue.
-3. **Ligação com o `<select>`:** o `value` de cada `<option>` é o nome da classe (`font-caveat`, `font-indie`…). Ao salvar, esse valor vai para `nota.fonte`, e o `carregarNotas()` aplica essa classe no post-it.
-
----
-
-## 🖼️ Ícones
-
-Os ícones vêm do **[Font Awesome 6.5.1](https://fontawesome.com/)** (versão gratuita), carregado pelo CDN do cdnjs no `<head>`:
-
-```html
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-```
-
-São usados nos botões de cada post-it:
-
-| Ícone | Código | Uso |
-|---|---|---|
-| ✏️ Editar | `<i class="fas fa-edit"></i>` | Botão `.btn-editar` → `editarNota(index)` |
-| 🗑️ Lixeira | `<i class="fas fa-trash"></i>` | Botão `.btn-excluir` → `excluirNota(index)` |
-
-O prefixo `fas` indica o estilo *solid* (preenchido) do Font Awesome, e a segunda classe escolhe qual ícone desenhar. A cor do ícone vem do `color` do botão (azul ou vermelho).
-
----
-
-## ✅ Progresso
-
-**Interface (HTML/CSS)**
-- [x] Formulário com título, conteúdo e data
-- [x] Seletor de cor do post-it
-- [x] Fontes importadas do Google Fonts
-- [x] Seletor de fonte do texto
-- [x] Botão Salvar
-- [x] Área "Minhas Anotações" com os post-its
-- [x] Ícones de editar e excluir (Font Awesome)
-- [x] Botões Importar e Exportar
-- [ ] Aplicar a rotação (`--rotacao`) no `.postit`
-- [ ] Visualização de uma nota aberta (RF02)
-
-**Lógica (JavaScript)**
-- [x] Ler as notas do `localStorage` ao abrir (RF01)
-- [x] Criar nota (RF03)
-- [x] Salvar a lista em JSON no `localStorage`
-- [ ] Classe `Nota`
-- [ ] Abrir nota ao clicar (RF02)
-- [ ] Editar nota (RF04)
-- [ ] Excluir nota com confirmação (RF05)
-- [ ] Exportar notas (`.json`)
-- [ ] Importar notas (`.json`)
-
----
-
-## 🛠️ Tecnologias
-
-- HTML5
-- CSS3 (Flexbox, variáveis CSS)
-- JavaScript (ES6+)
-- Web Storage API (`localStorage`)
+- HTML, CSS e JavaScript
+- localStorage
 - [Google Fonts](https://fonts.google.com/)
 - [Font Awesome 6.5.1](https://fontawesome.com/)

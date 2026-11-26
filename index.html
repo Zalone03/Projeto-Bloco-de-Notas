@@ -1,26 +1,54 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>S'cat Notes</title>
-    <link rel="stylesheet" href="styles.css">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@400;700&family=Covered+By+Your+Grace&family=Dancing+Script:wght@400;700&family=Gloria+Hallelujah&family=Indie+Flower&family=Kalam:wght@400;700&family=Pacifico&family=Patrick+Hand&family=Permanent+Marker&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@400;700&family=Covered+By+Your+Grace&family=Dancing+Script:wght@400;700&family=Gloria+Hallelujah&family=Indie+Flower&family=Kalam:wght@400;700&family=Pacifico&family=Patrick+Hand&family=Permanent+Marker&family=Shadows+Into+Light&display=swap">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="notas.css">
 </head>
+
 <body>
-    <div class="adicionar">
-        <h2>Adicionar Anotação</h2>
 
-        <input class="campo" id="titulo" type="text" placeholder="Título">
-        <textarea class="campo" id="conteudo" rows="5" placeholder="Digite sua Anotação..."></textarea>
-        <input class="campo" id="data" type="date">
+    <main class="painel">
 
-        <label class="padrao" for="cor">Cor do Post-It</label>
-        <input class="color" id="cor" type="color" value="#fff59d">
+        <header class="painel-topo">
+            <h2 class="painel-titulo">Minhas Anotações</h2>
 
-        <label class="padrao" for="fonte">Fonte do Texto</label>
-        <select class="fonte" id="fonte">
+            <div class="painel-botoes">
+                <button class="botao botao-azul" onclick="abrirModal()">
+                    <i class="fas fa-plus"></i> Nova
+                </button>
+
+                <label class="botao botao-laranja" for="arquivoImportar">Importar</label>
+                <input id="arquivoImportar" type="file" accept=".json" onchange="importarNotas(event)" hidden>
+
+                <button class="botao botao-azul" onclick="exportarNotas()">Exportar</button>
+            </div>
+        </header>
+
+        <section class="painel-lista" id="listaNotas"></section>
+
+    </main>
+
+    <dialog class="modal" id="modal">
+
+        <h2 class="modal-titulo" id="modalTitulo">Adicionar Anotação</h2>
+
+        <input class="modal-campo" id="titulo" type="text" placeholder="Título">
+        <textarea class="modal-campo" id="conteudo" rows="5" placeholder="Digite sua anotação..."></textarea>
+        <input class="modal-campo" id="data" type="date">
+
+        <label class="modal-label" for="cor">Cor do Post-It</label>
+        <input class="modal-campo modal-cor" id="cor" type="color" value="#fff59d">
+
+        <label class="modal-label" for="fonte">Fonte do Texto</label>
+        <select class="modal-campo" id="fonte">
             <option value="font-caveat">Caveat</option>
             <option value="font-indie">Indie Flower</option>
             <option value="font-shadows">Shadows Into Light</option>
@@ -34,20 +62,17 @@
             <option value="font-covered">Covered By Your Grace</option>
         </select>
 
-        <button class="azul" onclick="adicionarNota()">Salvar</button>
-
-        <div class="botoes">
-            <input id="importarArquivo" type="file" accept=".json" onchange="importarNotas(event)" style="display: none;">
-            <label class="importar" for="importarArquivo">Importar</label>
-            <button class="azul" onclick="exportarNota()">Exportar</button>
+        <div class="modal-botoes">
+            <button class="botao botao-cinza" onclick="fecharModal()">Cancelar</button>
+            <button class="botao botao-azul" onclick="salvarNota()">Salvar</button>
         </div>
-    </div>
 
-    <div class="notas">
-        <h2>Minhas Anotações</h2>
-        <div class="card-notas" id="listaNotas"></div>
-    </div>
-    
+    </dialog>
+
+    <dialog class="nota-ampliada" id="notaAmpliada" onclick="fecharNota()"></dialog>
+
     <script src="script.js"></script>
+
 </body>
+
 </html>
