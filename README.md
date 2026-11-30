@@ -1,6 +1,6 @@
 # S'cat Notes
 
-Meu bloco de notas em formato de post-it, feito com HTML, CSS e JavaScript puro. As notas ficam guardadas no navegador (localStorage), então dá pra fechar a página e voltar que elas continuam lá.
+Meu [Projeto Bloco de Notas](https://zalone03.github.io/Projeto-Bloco-de-Notas/) em formato de post-it, feito com HTML, CSS e JavaScript puro. As notas ficam guardadas no navegador (localStorage), então dá pra fechar a página e voltar que elas continuam lá.
 
 ## O que o exercício pedia
 
